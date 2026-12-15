@@ -26,110 +26,110 @@ jobs:
           python-version: '3.12'
 
       - name: Install pytest
-        run: pip install -r requirements.txt
+        run: pip install pytest
 
-      - name: Ex 1 - Read line
-        id: ex1_read_line
+      - name: "Exercise 1: Counts numbers above the limit"
+        id: ex1_count_above
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 1 - Read line
-          command: pytest test_assignment.py::test1_read_line
-          timeout: 2
-          max-score: 1
+          test-name: "Exercise 1: Counts numbers above the limit"
+          command: "pytest test_assignment.py::test_ex1_count_above"
+          timeout: 1
+          max-score: 2
 
-      - name: Ex 1 - Uses readline
-        id: ex1_uses_readline
+      - name: "Exercise 1: Equal to the limit is not counted"
+        id: ex1_equal_not_counted
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 1 - Uses readline
-          command: pytest test_assignment.py::test1_uses_readline
-          timeout: 2
-          max-score: 1
+          test-name: "Exercise 1: Equal to the limit is not counted"
+          command: "pytest test_assignment.py::test_ex1_equal_not_counted"
+          timeout: 1
+          max-score: 2
 
-      - name: Ex 2 - Reverse lines
-        id: ex2_reverse_lines
+      - name: "Exercise 1: All, none and negative numbers"
+        id: ex1_all_or_none
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 2 - Reverse lines
-          command: pytest test_assignment.py::test2_reverse_lines
-          timeout: 2
-          max-score: 1
+          test-name: "Exercise 1: All, none and negative numbers"
+          command: "pytest test_assignment.py::test_ex1_all_or_none"
+          timeout: 1
+          max-score: 2
 
-      - name: Ex 2 - Source unchanged
-        id: ex2_source_unchanged
+      - name: "Exercise 2: Table of 7"
+        id: ex2_table_of_7
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 2 - Source unchanged
-          command: pytest test_assignment.py::test2_source_unchanged
-          timeout: 2
-          max-score: 1
+          test-name: "Exercise 2: Table of 7"
+          command: "pytest test_assignment.py::test_ex2_table_of_7"
+          timeout: 1
+          max-score: 2
 
-      - name: Ex 3 - Merge files
-        id: ex3_merge_files
+      - name: "Exercise 2: First and last line"
+        id: ex2_first_and_last_line
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 3 - Merge files
-          command: pytest test_assignment.py::test3_merge_files
-          timeout: 2
-          max-score: 1
+          test-name: "Exercise 2: First and last line"
+          command: "pytest test_assignment.py::test_ex2_first_and_last_line"
+          timeout: 1
+          max-score: 2
 
-      - name: Ex 3 - Replaces old file
-        id: ex3_replaces_old_destination
+      - name: "Exercise 2: Replaces the old file"
+        id: ex2_replaces_old_file
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 3 - Replaces old file
-          command: pytest test_assignment.py::test3_replaces_old_destination
-          timeout: 2
-          max-score: 1
+          test-name: "Exercise 2: Replaces the old file"
+          command: "pytest test_assignment.py::test_ex2_replaces_old_file"
+          timeout: 1
+          max-score: 2
 
-      - name: Ex 4 - Find score
-        id: ex4_find_score
+      - name: "Exercise 3: Returns number passed"
+        id: ex3_returns_count
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 4 - Find score
-          command: pytest test_assignment.py::test4_find_score
-          timeout: 2
-          max-score: 1
+          test-name: "Exercise 3: Returns number passed"
+          command: "pytest test_assignment.py::test_ex3_returns_count"
+          timeout: 1
+          max-score: 2
 
-      - name: Ex 4 - Not found
-        id: ex4_not_found
+      - name: "Exercise 3: Writes the passed names"
+        id: ex3_writes_names
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 4 - Not found
-          command: pytest test_assignment.py::test4_not_found
-          timeout: 2
-          max-score: 1
+          test-name: "Exercise 3: Writes the passed names"
+          command: "pytest test_assignment.py::test_ex3_writes_names"
+          timeout: 1
+          max-score: 2
 
-      - name: Ex 5 - Update score
-        id: ex5_update_score
+      - name: "Exercise 3: Nobody passed"
+        id: ex3_nobody_passed
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 5 - Update score
-          command: pytest test_assignment.py::test5_update_score
-          timeout: 2
-          max-score: 1
+          test-name: "Exercise 3: Nobody passed"
+          command: "pytest test_assignment.py::test_ex3_nobody_passed"
+          timeout: 1
+          max-score: 2
 
-      - name: Ex 5 - Name not found
-        id: ex5_name_not_found
+      - name: "Exercise 3: Replaces the old file"
+        id: ex3_replaces_old_file
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 5 - Name not found
-          command: pytest test_assignment.py::test5_name_not_found
-          timeout: 2
-          max-score: 1
+          test-name: "Exercise 3: Replaces the old file"
+          command: "pytest test_assignment.py::test_ex3_replaces_old_file"
+          timeout: 1
+          max-score: 2
 
       - name: Autograding Reporter
         uses: classroom-resources/autograding-grading-reporter@v1
         env:
-          EX1_READ_LINE_RESULTS: "${{ steps.ex1_read_line.outputs.result }}"
-          EX1_USES_READLINE_RESULTS: "${{ steps.ex1_uses_readline.outputs.result }}"
-          EX2_REVERSE_LINES_RESULTS: "${{ steps.ex2_reverse_lines.outputs.result }}"
-          EX2_SOURCE_UNCHANGED_RESULTS: "${{ steps.ex2_source_unchanged.outputs.result }}"
-          EX3_MERGE_FILES_RESULTS: "${{ steps.ex3_merge_files.outputs.result }}"
-          EX3_REPLACES_OLD_DESTINATION_RESULTS: "${{ steps.ex3_replaces_old_destination.outputs.result }}"
-          EX4_FIND_SCORE_RESULTS: "${{ steps.ex4_find_score.outputs.result }}"
-          EX4_NOT_FOUND_RESULTS: "${{ steps.ex4_not_found.outputs.result }}"
-          EX5_UPDATE_SCORE_RESULTS: "${{ steps.ex5_update_score.outputs.result }}"
-          EX5_NAME_NOT_FOUND_RESULTS: "${{ steps.ex5_name_not_found.outputs.result }}"
+          EX1_COUNT_ABOVE_RESULTS: "${{ steps.ex1_count_above.outputs.result }}"
+          EX1_EQUAL_NOT_COUNTED_RESULTS: "${{ steps.ex1_equal_not_counted.outputs.result }}"
+          EX1_ALL_OR_NONE_RESULTS: "${{ steps.ex1_all_or_none.outputs.result }}"
+          EX2_TABLE_OF_7_RESULTS: "${{ steps.ex2_table_of_7.outputs.result }}"
+          EX2_FIRST_AND_LAST_LINE_RESULTS: "${{ steps.ex2_first_and_last_line.outputs.result }}"
+          EX2_REPLACES_OLD_FILE_RESULTS: "${{ steps.ex2_replaces_old_file.outputs.result }}"
+          EX3_RETURNS_COUNT_RESULTS: "${{ steps.ex3_returns_count.outputs.result }}"
+          EX3_WRITES_NAMES_RESULTS: "${{ steps.ex3_writes_names.outputs.result }}"
+          EX3_NOBODY_PASSED_RESULTS: "${{ steps.ex3_nobody_passed.outputs.result }}"
+          EX3_REPLACES_OLD_FILE_RESULTS: "${{ steps.ex3_replaces_old_file.outputs.result }}"
         with:
-          runners: ex1_read_line,ex1_uses_readline,ex2_reverse_lines,ex2_source_unchanged,ex3_merge_files,ex3_replaces_old_destination,ex4_find_score,ex4_not_found,ex5_update_score,ex5_name_not_found
+          runners: ex1_count_above,ex1_equal_not_counted,ex1_all_or_none,ex2_table_of_7,ex2_first_and_last_line,ex2_replaces_old_file,ex3_returns_count,ex3_writes_names,ex3_nobody_passed,ex3_replaces_old_file
