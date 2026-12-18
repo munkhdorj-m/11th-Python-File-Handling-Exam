@@ -1,111 +1,76 @@
-# File Handling Exam (AS Level)
+# File Handling Exam 2 (AS Level)
 
 **Rules**
 
 - Write each function in its own box. Do not change the function names or parameters.
-- Functions **return** their answer where the exercise says so — do not print.
+- Functions **return** their answer — do not print.
 - Always **close** every file you open.
 - The files are in the same folder as your program. Use the file name exactly as it is
   passed to the function.
 - Each exercise is marked on its own.
-- Total: **20 marks**.
+- Total: **10 marks**.
 
 ---
 
-## Exercise 1 – Count above
+## Exercise 1 – Highest score
 
-**[6 marks]**
+**[5 marks]**
 
-Write the function `CountAbove(FileName, Limit)`.
+Write the function `HighestScore(FileName)`.
 
-- The file `FileName` stores one whole number on each line.
-- Return how many numbers in the file are **greater than** `Limit`.
-- A number **equal** to `Limit` is **not** counted.
-
-**Example:**
-
-`numbers.txt` contains:
-
-    12
-    7
-    30
-    45
-    9
-
-    Input:
-      print(CountAbove("numbers.txt", 10))
-      print(CountAbove("numbers.txt", 40))
-
-    Output:
-      3
-      1
-
----
-
-## Exercise 2 – Times table
-
-**[6 marks]**
-
-Write the procedure `SaveTable(FileName, Number)`.
-
-- Write the times table for `Number`, from 1 to 10, to the file `FileName`.
-- Each line has the format: `<Number> x <1..10> = <answer>`
-- There is exactly **one space** on each side of `x` and `=`.
-- If the file already exists, its old contents are **replaced**.
-- The procedure does not return anything.
-
-**Example:**
-
-    Input:
-      SaveTable("table.txt", 7)
-
-`table.txt` now contains:
-
-    7 x 1 = 7
-    7 x 2 = 14
-    7 x 3 = 21
-    7 x 4 = 28
-    7 x 5 = 35
-    7 x 6 = 42
-    7 x 7 = 49
-    7 x 8 = 56
-    7 x 9 = 63
-    7 x 10 = 70
-
----
-
-## Exercise 3 – Passed students
-
-**[8 marks]**
-
-Write the function `SavePassed(InFile, OutFile)`.
-
-- Each line of `InFile` stores a student's name and score, separated by a comma:
+- Each line of the file stores a student's name and score, separated by a comma:
   `Name,Score`
-- A student **passes** if their score is **50 or more**.
-- Write the **name** of each student who passed to `OutFile`, one name per line,
-  in the same order as `InFile`.
-- If `OutFile` already exists, its old contents are **replaced**.
-- Return the **number** of students who passed.
+- Return the **name** of the student with the **highest** score.
+- If two students have the same highest score, return the one that comes **first**
+  in the file.
 
 **Example:**
 
-`results.txt` contains:
+`scores.txt` contains:
 
     Anu,85
     Bat,42
-    Tom,67
-    Saraa,30
-    Nomin,50
+    Tom,91
+    Saraa,67
 
     Input:
-      print(SavePassed("results.txt", "passed.txt"))
+      print(HighestScore("scores.txt"))
 
     Output:
-      3
+      Tom
 
-`passed.txt` now contains:
+---
 
-    Anu
-    Tom
-    Nomin
+## Exercise 2 – Add a score
+
+**[5 marks]**
+
+Write the function `AddScore(FileName, Name, Score)`.
+
+- Add a new line `Name,Score` to the **end** of the file. The lines already in the
+  file must **not** be deleted.
+- If the file does not exist yet, it is created.
+- After adding the line, return the **total number of lines** now in the file.
+
+**Example:**
+
+`scores.txt` contains:
+
+    Anu,85
+    Bat,42
+    Tom,91
+    Saraa,67
+
+    Input:
+      print(AddScore("scores.txt", "Nomin", 73))
+
+    Output:
+      5
+
+`scores.txt` now contains:
+
+    Anu,85
+    Bat,42
+    Tom,91
+    Saraa,67
+    Nomin,73
