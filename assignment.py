@@ -2,16 +2,12 @@
 
 
 # Exercise 1
-def CountAbove(FileName, Limit):
+def HighestScore(FileName):
     pass
 
 
 # Exercise 2
-def SaveTable(FileName, Number):
+def AddScore(FileName, Name, Score):
     pass
 
-
-# Exercise 3
-def SavePassed(InFile, OutFile):
-    pass
 
