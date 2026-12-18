@@ -28,108 +28,68 @@ jobs:
       - name: Install pytest
         run: pip install pytest
 
-      - name: "Exercise 1: Counts numbers above the limit"
-        id: ex1_count_above
+      - name: "Exercise 1: Finds the highest score"
+        id: ex1_highest_score
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: "Exercise 1: Counts numbers above the limit"
-          command: "pytest test_assignment.py::test_ex1_count_above"
+          test-name: "Exercise 1: Finds the highest score"
+          command: "pytest test_assignment.py::test_ex1_highest_score"
           timeout: 1
           max-score: 2
 
-      - name: "Exercise 1: Equal to the limit is not counted"
-        id: ex1_equal_not_counted
+      - name: "Exercise 1: Highest on the first or last line"
+        id: ex1_first_and_last_line
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: "Exercise 1: Equal to the limit is not counted"
-          command: "pytest test_assignment.py::test_ex1_equal_not_counted"
+          test-name: "Exercise 1: Highest on the first or last line"
+          command: "pytest test_assignment.py::test_ex1_first_and_last_line"
           timeout: 1
           max-score: 2
 
-      - name: "Exercise 1: All, none and negative numbers"
-        id: ex1_all_or_none
+      - name: "Exercise 1: Tie and comparing numbers"
+        id: ex1_tie_and_numbers
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: "Exercise 1: All, none and negative numbers"
-          command: "pytest test_assignment.py::test_ex1_all_or_none"
+          test-name: "Exercise 1: Tie and comparing numbers"
+          command: "pytest test_assignment.py::test_ex1_tie_and_numbers"
+          timeout: 1
+          max-score: 1
+
+      - name: "Exercise 2: Adds to the end and keeps old lines"
+        id: ex2_keeps_old_lines
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: "Exercise 2: Adds to the end and keeps old lines"
+          command: "pytest test_assignment.py::test_ex2_keeps_old_lines"
           timeout: 1
           max-score: 2
 
-      - name: "Exercise 2: Table of 7"
-        id: ex2_table_of_7
+      - name: "Exercise 2: Returns the number of lines"
+        id: ex2_returns_number_of_lines
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: "Exercise 2: Table of 7"
-          command: "pytest test_assignment.py::test_ex2_table_of_7"
+          test-name: "Exercise 2: Returns the number of lines"
+          command: "pytest test_assignment.py::test_ex2_returns_number_of_lines"
           timeout: 1
           max-score: 2
 
-      - name: "Exercise 2: First and last line"
-        id: ex2_first_and_last_line
+      - name: "Exercise 2: File does not exist yet"
+        id: ex2_new_file
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: "Exercise 2: First and last line"
-          command: "pytest test_assignment.py::test_ex2_first_and_last_line"
+          test-name: "Exercise 2: File does not exist yet"
+          command: "pytest test_assignment.py::test_ex2_new_file"
           timeout: 1
-          max-score: 2
-
-      - name: "Exercise 2: Replaces the old file"
-        id: ex2_replaces_old_file
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: "Exercise 2: Replaces the old file"
-          command: "pytest test_assignment.py::test_ex2_replaces_old_file"
-          timeout: 1
-          max-score: 2
-
-      - name: "Exercise 3: Returns number passed"
-        id: ex3_returns_count
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: "Exercise 3: Returns number passed"
-          command: "pytest test_assignment.py::test_ex3_returns_count"
-          timeout: 1
-          max-score: 2
-
-      - name: "Exercise 3: Writes the passed names"
-        id: ex3_writes_names
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: "Exercise 3: Writes the passed names"
-          command: "pytest test_assignment.py::test_ex3_writes_names"
-          timeout: 1
-          max-score: 2
-
-      - name: "Exercise 3: Nobody passed"
-        id: ex3_nobody_passed
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: "Exercise 3: Nobody passed"
-          command: "pytest test_assignment.py::test_ex3_nobody_passed"
-          timeout: 1
-          max-score: 2
-
-      - name: "Exercise 3: Replaces the old file"
-        id: ex3_replaces_old_file
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: "Exercise 3: Replaces the old file"
-          command: "pytest test_assignment.py::test_ex3_replaces_old_file"
-          timeout: 1
-          max-score: 2
+          max-score: 1
 
       - name: Autograding Reporter
         uses: classroom-resources/autograding-grading-reporter@v1
         env:
-          EX1_COUNT_ABOVE_RESULTS: "${{ steps.ex1_count_above.outputs.result }}"
-          EX1_EQUAL_NOT_COUNTED_RESULTS: "${{ steps.ex1_equal_not_counted.outputs.result }}"
-          EX1_ALL_OR_NONE_RESULTS: "${{ steps.ex1_all_or_none.outputs.result }}"
-          EX2_TABLE_OF_7_RESULTS: "${{ steps.ex2_table_of_7.outputs.result }}"
-          EX2_FIRST_AND_LAST_LINE_RESULTS: "${{ steps.ex2_first_and_last_line.outputs.result }}"
-          EX2_REPLACES_OLD_FILE_RESULTS: "${{ steps.ex2_replaces_old_file.outputs.result }}"
-          EX3_RETURNS_COUNT_RESULTS: "${{ steps.ex3_returns_count.outputs.result }}"
-          EX3_WRITES_NAMES_RESULTS: "${{ steps.ex3_writes_names.outputs.result }}"
-          EX3_NOBODY_PASSED_RESULTS: "${{ steps.ex3_nobody_passed.outputs.result }}"
-          EX3_REPLACES_OLD_FILE_RESULTS: "${{ steps.ex3_replaces_old_file.outputs.result }}"
+          EX1_HIGHEST_SCORE_RESULTS: "${{ steps.ex1_highest_score.outputs.result }}"
+          EX1_FIRST_AND_LAST_LINE_RESULTS: "${{ steps.ex1_first_and_last_line.outputs.result }}"
+          EX1_TIE_AND_NUMBERS_RESULTS: "${{ steps.ex1_tie_and_numbers.outputs.result }}"
+          EX2_KEEPS_OLD_LINES_RESULTS: "${{ steps.ex2_keeps_old_lines.outputs.result }}"
+          EX2_RETURNS_NUMBER_OF_LINES_RESULTS: "${{ steps.ex2_returns_number_of_lines.outputs.result }}"
+          EX2_NEW_FILE_RESULTS: "${{ steps.ex2_new_file.outputs.result }}"
         with:
-          runners: ex1_count_above,ex1_equal_not_counted,ex1_all_or_none,ex2_table_of_7,ex2_first_and_last_line,ex2_replaces_old_file,ex3_returns_count,ex3_writes_names,ex3_nobody_passed,ex3_replaces_old_file
+          runners: ex1_highest_score,ex1_first_and_last_line,ex1_tie_and_numbers,ex2_keeps_old_lines,ex2_returns_number_of_lines,ex2_new_file
